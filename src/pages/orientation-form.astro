@@ -16,59 +16,16 @@ import Layout from "@layouts/Layout.astro";
     <div class="glow glow-b" aria-hidden="true"></div>
 
     <div class="orientation-grid">
-      <!-- LEFT: hero -->
-      <section class="hero">
-        <span class="pill">
-          <span class="pill-dot"></span>
-          Free orientation &middot; Limited seats
-        </span>
-
-        <h1>
-          Be a <span class="grad">Case Ready VA</span> today.
-        </h1>
-
+      <!-- TOP: Text outside the form -->
+      <section class="header-content">
+        <h1>Be a Case Ready VA today.</h1>
         <p class="lead">
           Learn in-demand legal VA skills, practice live in CRMs and tools,
           and earn your HIPAA certification with a coach, all for free.
         </p>
-
-        <ul class="benefits">
-          <li>
-            <span class="icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M8 21h8M12 18v3"/></svg>
-            </span>
-            <div>
-              <strong>Live CRM practice</strong>
-              <span>Hands-on training in the tools law firms actually use.</span>
-            </div>
-          </li>
-          <li>
-            <span class="icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-            </span>
-            <div>
-              <strong>HIPAA certification</strong>
-              <span>Earn a credential that clients look for.</span>
-            </div>
-          </li>
-          <li>
-            <span class="icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 5.5a3 3 0 010 5.6M18 15c1.8.7 2.8 2.2 3 5"/></svg>
-            </span>
-            <div>
-              <strong>Your own coach</strong>
-              <span>Personal guidance from orientation to your first role.</span>
-            </div>
-          </li>
-        </ul>
-
-        <p class="reply-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          Our team replies within 24 to 48 hours.
-        </p>
       </section>
 
-      <!-- RIGHT: form -->
+      <!-- BOTTOM: Form -->
       <section class="card" aria-labelledby="form-title">
         <div class="card-head">
           <span class="step-tag">Registration</span>
@@ -80,7 +37,7 @@ import Layout from "@layouts/Layout.astro";
         </div>
 
         <form id="orientation-form" enctype="multipart/form-data">
-          <div class="field">
+          <div class="field field-name">
             <label for="full-name">Full name</label>
             <input
               id="full-name"
@@ -146,7 +103,7 @@ import Layout from "@layouts/Layout.astro";
             </ol>
           </div>
 
-          <div class="field">
+          <div class="field field-proof">
             <label for="proof">Upload your screenshot</label>
             <div class="dropzone" id="dropzone">
               <input id="proof" name="proof" type="file" accept="image/*" required />
@@ -184,25 +141,29 @@ import Layout from "@layouts/Layout.astro";
   }
 
   .orientation-page {
-    --bg: #0b1a33;
-    --text: #eef2fb;
-    --muted: #b3bfd6;
-    --line: rgba(255, 255, 255, 0.14);
-    --accent: #f7931e;
-    --accent-2: #e8800c;
-    --blue: #6f93ff;
+  --bg: #0b1a33;
+  --text: #eef2fb;
+  --muted: #b3bfd6;
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #f7931e;
+  --accent-2: #e8800c;
+  --blue: #6f93ff;
 
-    position: relative;
-    min-height: 100vh;
-    padding: clamp(32px, 7vw, 96px) 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg);
-    color: var(--text);
-    overflow: hidden;
-    isolation: isolate;
-  }
+  /* Pin the page to the viewport so layout padding can't push it down */
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding: 12px 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  isolation: isolate;
+}
 
   #bg-canvas {
     position: fixed;
@@ -239,165 +200,53 @@ import Layout from "@layouts/Layout.astro";
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1180px;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 44px;
-    align-items: center;
-  }
-
-  /* ---------- Hero ---------- */
-  .hero {
+    max-width: 560px; /* single column (mobile / tablet) */
     display: flex;
     flex-direction: column;
-    gap: 26px;
+    gap: 20px;
   }
 
-  .pill {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 16px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #dbe3f5;
+  /* ---------- Header Text (Outside Form) ---------- */
+  .header-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 0;
   }
-  .pill-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 0 rgba(240, 150, 58, 0.6);
-    animation: pulse 2.2s infinite;
-  }
-  @keyframes pulse {
-    70% { box-shadow: 0 0 0 10px rgba(240, 150, 58, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(240, 150, 58, 0); }
-  }
-
-  .hero h1 {
+  .header-content h1 {
     margin: 0;
-    font-size: clamp(38px, 6vw, 68px);
-    line-height: 1.04;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
     letter-spacing: -0.025em;
     font-weight: 700;
     color: var(--accent);
   }
-  .grad {
-    color: inherit;
-  }
-
-  .lead {
-    margin: 0;
-    max-width: 540px;
-    font-size: clamp(16px, 1.6vw, 19px);
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  .benefits {
-    list-style: none;
-    margin: 6px 0 0;
-    padding: 0;
-    display: grid;
-    gap: 16px;
-    max-width: 540px;
-  }
-  .benefits li {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding: 16px 18px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(12px);
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-  }
-  .benefits li:hover {
-    transform: translateY(-2px);
-    border-color: rgba(240, 150, 58, 0.45);
-    background: rgba(255, 255, 255, 0.07);
-  }
-  .benefits .icon {
-    flex: none;
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: linear-gradient(145deg, rgba(240, 150, 58, 0.25), rgba(240, 150, 58, 0.08));
-    color: var(--accent);
-  }
-  .benefits svg {
-    width: 22px;
-    height: 22px;
-  }
-  .benefits strong {
-    display: block;
-    margin-bottom: 3px;
+  .header-content .lead {
+    margin: 0 auto;
+    max-width: 720px;
     font-size: 16px;
-    color: #fff;
-  }
-  .benefits li div span {
-    font-size: 14px;
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--muted);
-  }
-
-  .reply-note {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .reply-note svg {
-    width: 18px;
-    height: 18px;
-    color: var(--accent);
   }
 
   /* ---------- Card ---------- */
   .card {
     position: relative;
     width: 100%;
-    max-width: 560px;
-    justify-self: center;
-    padding: clamp(24px, 4vw, 40px);
+    padding: clamp(20px, 3vw, 32px);
     border-radius: 26px;
     background: #fff;
     border: 1px solid #e6eaf0;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   }
-  .card::before {
-    display: none;
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(140deg, rgba(240, 150, 58, 0.55), transparent 35%, transparent 65%, rgba(123, 149, 255, 0.45));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
 
   .card-head {
-    margin-bottom: 26px;
+    margin-bottom: 18px;
   }
   .step-tag {
     display: inline-block;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.16em;
@@ -405,20 +254,20 @@ import Layout from "@layouts/Layout.astro";
     color: var(--accent);
   }
   .card-head h2 {
-    margin: 0 0 8px;
-    font-size: clamp(24px, 3vw, 30px);
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3vw, 28px);
     letter-spacing: -0.015em;
     color: #172b4d;
   }
   .card-head p {
     margin: 0;
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.6;
     color: #64748b;
   }
 
   .field {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .field-row {
     display: grid;
@@ -438,8 +287,8 @@ import Layout from "@layouts/Layout.astro";
   .field input[type="tel"] {
     width: 100%;
     box-sizing: border-box;
-    min-height: 52px;
-    padding: 13px 16px;
+    min-height: 50px;
+    padding: 12px 16px;
     border: 1px solid #e1e6ee;
     border-radius: 12px;
     background: #f1f4f9;
@@ -468,7 +317,7 @@ import Layout from "@layouts/Layout.astro";
 
   /* ---------- Unlock steps ---------- */
   .unlock {
-    margin: 26px 0;
+    margin: 18px 0;
     padding: 20px;
     border: 1px solid #f2c48a;
     border-radius: 18px;
@@ -561,7 +410,7 @@ import Layout from "@layouts/Layout.astro";
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    padding: 26px 16px;
+    padding: 22px 16px;
     text-align: center;
   }
   .dz-icon {
@@ -624,7 +473,7 @@ import Layout from "@layouts/Layout.astro";
   /* ---------- CTA ---------- */
   .cta {
     width: 100%;
-    min-height: 58px;
+    min-height: 56px;
     margin-top: 8px;
     display: inline-flex;
     align-items: center;
@@ -664,7 +513,7 @@ import Layout from "@layouts/Layout.astro";
   }
 
   .fine {
-    margin: 14px 0 0;
+    margin: 12px 0 0;
     text-align: center;
     font-size: 12.5px;
     line-height: 1.6;
@@ -678,20 +527,49 @@ import Layout from "@layouts/Layout.astro";
     }
   }
 
-  @media (min-width: 1000px) {
+  /* Desktop: wide, two-column card so the page fits without scrolling */
+  @media (min-width: 900px) {
     .orientation-grid {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 72px;
+      max-width: 1000px;
     }
-    .card {
-      justify-self: end;
+
+    .card-head {
+      margin-bottom: 14px;
+    }
+
+    #orientation-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 32px;
+      align-items: start;
+    }
+
+    /* left column: your details + upload */
+    #orientation-form > .field-name  { grid-column: 1; grid-row: 1; }
+    #orientation-form > .field-row   { grid-column: 1; grid-row: 2; }
+    #orientation-form > .field-proof { grid-column: 1; grid-row: 3; margin-bottom: 0; }
+
+    /* right column: Facebook steps */
+    #orientation-form > .unlock {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      margin: 0;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    /* full-width button + note */
+    #orientation-form > .cta  { grid-column: 1 / -1; }
+    #orientation-form > .fine { grid-column: 1 / -1; }
+
+    .dz-empty {
+      padding: 16px;
     }
   }
 
   @media (max-width: 600px) {
     .orientation-page {
-      padding: 28px 14px 44px;
-      align-items: flex-start;
+      padding: 16px 14px 32px;
     }
     .card {
       border-radius: 20px;
@@ -699,8 +577,6 @@ import Layout from "@layouts/Layout.astro";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pill-dot { animation: none; }
-    .benefits li,
     .cta,
     .cta svg { transition: none; }
   }
@@ -723,7 +599,7 @@ import Layout from "@layouts/Layout.astro";
         powerPreference: "high-performance",
       });
     } catch {
-      return; // WebGL unavailable: the CSS glow background still looks fine
+      return;
     }
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -733,7 +609,6 @@ import Layout from "@layouts/Layout.astro";
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 120);
 
-    // Grid of points on the XZ plane. Height is animated in the vertex shader.
     const COLS = 170;
     const ROWS = 110;
     const positions = new Float32Array(COLS * ROWS * 3);
@@ -810,7 +685,6 @@ import Layout from "@layouts/Layout.astro";
     layout();
     window.addEventListener("resize", layout);
 
-    // Mouse interaction (smoothed)
     const target = new THREE.Vector2(0, 0);
     window.addEventListener(
       "pointermove",
@@ -828,7 +702,6 @@ import Layout from "@layouts/Layout.astro";
       uniforms.uMouse.value.x += (target.x - uniforms.uMouse.value.x) * 0.06;
       uniforms.uMouse.value.y += (target.y - uniforms.uMouse.value.y) * 0.06;
 
-      // gentle camera drift
       camera.position.x = Math.sin(time * 0.12) * 1.6 + uniforms.uMouse.value.x * 0.8;
       camera.lookAt(look);
 
