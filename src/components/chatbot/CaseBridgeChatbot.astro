@@ -1,8 +1,12 @@
 ---
 const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding-preview.softr.app/orientation-form";
+
+// Put the URL of your assistant's profile photo here (e.g. "/images/casebridge-assistant.jpg").
+// Leave empty to show the "CB" monogram instead.
+const avatarUrl = "";
 ---
 
-<div data-chatbot data-orientation-url={orientationUrl} transition:persist="casebridge-chatbot">
+<div data-chatbot data-orientation-url={orientationUrl} data-avatar-url={avatarUrl} transition:persist="casebridge-chatbot">
   <template>
     <style is:inline>
       :host { all: initial; font-family: inherit; }
@@ -14,8 +18,10 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
         --orange-dk: #e07800;
         --ink: #1f2c42;
         --muted: #6b7a90;
-        --line: #e5eaf1;
-        --bg: #f5f7fa;
+        --glass: rgb(255 255 255 / 58%);
+        --glass-strong: rgb(255 255 255 / 78%);
+        --glass-line: rgb(255 255 255 / 85%);
+        --glass-shadow: 0 8px 24px rgb(120 90 150 / 12%);
         font-family: inherit;
         font-size: 14px;
         line-height: 1.5;
@@ -28,9 +34,21 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
       }
       .cb-chatbot *, .cb-chatbot *::before, .cb-chatbot *::after { box-sizing: border-box; }
       .cb-chatbot button, .cb-chatbot input { font: inherit; letter-spacing: normal; text-transform: none; }
-      .cb-chatbot button { appearance: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+      .cb-chatbot button { appearance: none; border: 0; padding: 0; margin: 0; cursor: pointer; background: none; color: inherit; }
       .cb-chatbot svg { display: block; flex: none; }
       .cb-chatbot :focus-visible { outline: 3px solid rgb(255 138 0 / 55%); outline-offset: 2px; }
+
+      /* Avatar (photo with monogram fallback) */
+      .cb-photo {
+        position: relative; overflow: hidden; border-radius: 50%;
+        background: linear-gradient(135deg, var(--navy), var(--navy-2));
+        color: var(--orange); display: grid; place-items: center;
+        font-weight: 800; letter-spacing: .02em; flex: none;
+        box-shadow: 0 0 0 2px #fff, 0 4px 12px rgb(18 33 63 / 18%);
+      }
+      .cb-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .cb-photo-lg { width: 62px; height: 62px; font-size: 18px; }
+      .cb-photo-sm { width: 34px; height: 34px; font-size: 11px; }
 
       /* Launcher */
       .cb-launcher {
@@ -44,8 +62,6 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
       }
       .cb-launcher:hover { background: var(--orange-dk); transform: scale(1.06); }
       .cb-launcher svg { width: 22px; height: 22px; grid-area: 1 / 1; }
-
-      /* Only one icon at a time: chat bubble when closed, X when open */
       .cb-launcher .cb-i-x { display: none; }
       .is-open .cb-launcher .cb-i-chat { display: none; }
       .is-open .cb-launcher .cb-i-x { display: block; }
@@ -64,13 +80,18 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
       /* Window */
       .cb-window {
         position: absolute; right: 0; bottom: 58px;
-        width: min(380px, calc(100vw - 32px));
-        height: min(560px, calc(100dvh - 200px));
-        min-height: 320px;
+        width: min(400px, calc(100vw - 32px));
+        height: min(640px, calc(100dvh - 200px));
+        min-height: 400px;
         display: flex; flex-direction: column;
-        background: #fff; border-radius: 20px; overflow: hidden;
-        border: 1px solid rgb(18 33 63 / 8%);
-        box-shadow: 0 24px 64px rgb(18 33 63 / 24%), 0 4px 12px rgb(18 33 63 / 8%);
+        border-radius: 30px; overflow: hidden;
+        background:
+          radial-gradient(90% 45% at 100% 100%, rgb(255 168 200 / 55%), transparent 70%),
+          radial-gradient(60% 30% at 78% 30%, rgb(176 232 196 / 50%), transparent 70%),
+          radial-gradient(70% 35% at 0% 0%, rgb(214 200 255 / 55%), transparent 70%),
+          linear-gradient(170deg, #fcf5f9, #f4f0fb 55%, #fdeaf2);
+        border: 1px solid rgb(255 255 255 / 80%);
+        box-shadow: 0 30px 70px rgb(90 60 130 / 25%), 0 4px 14px rgb(90 60 130 / 8%);
         opacity: 0; visibility: hidden;
         transform: translateY(12px) scale(.98); transform-origin: bottom right;
         transition: opacity .2s ease, transform .2s ease, visibility .2s;
@@ -79,80 +100,72 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
 
       /* Header */
       .cb-header {
-        display: flex; align-items: center; gap: 12px;
-        padding: 16px 16px 16px 18px;
-        background: linear-gradient(135deg, var(--navy), var(--navy-2));
-        color: #fff; flex-shrink: 0;
+        display: grid; grid-template-columns: 40px 1fr 40px; align-items: center;
+        padding: 16px 16px 6px; flex-shrink: 0;
       }
-      .cb-avatar {
-        flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px;
-        background: var(--orange); color: var(--navy);
-        display: grid; place-items: center;
-        font-size: 14px; font-weight: 800; letter-spacing: .02em;
-      }
-      .cb-title { flex: 1; min-width: 0; }
-      .cb-title strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
-      .cb-title span { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; color: #c9d6ea; }
-      .cb-title i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgb(74 222 128 / 25%); }
+      .cb-header h2 { margin: 0; text-align: center; font-size: 20px; font-weight: 500; color: var(--navy); letter-spacing: -.01em; }
       .cb-icon-btn {
-        flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px;
-        background: rgb(255 255 255 / 10%); color: #fff;
-        display: grid; place-items: center; transition: background .2s ease;
+        width: 38px; height: 38px; border-radius: 50%;
+        background: var(--glass); border: 1px solid var(--glass-line);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        color: var(--navy); display: grid; place-items: center;
+        box-shadow: var(--glass-shadow); transition: background .2s ease, transform .2s ease;
       }
-      .cb-icon-btn:hover { background: rgb(255 255 255 / 20%); }
+      .cb-icon-btn:hover { background: var(--glass-strong); transform: scale(1.05); }
       .cb-icon-btn svg { width: 16px; height: 16px; }
 
       /* Messages */
       .cb-messages {
         flex: 1; overflow-y: auto; scroll-behavior: smooth;
-        padding: 18px 16px; background: var(--bg);
+        padding: 10px 18px 16px;
         display: flex; flex-direction: column; gap: 14px;
       }
-      .cb-row { display: flex; align-items: flex-end; gap: 8px; }
+      .cb-hero { display: flex; align-items: center; gap: 16px; padding: 6px 2px 10px; }
+      .cb-hero p { margin: 0; font-size: 18px; font-weight: 400; color: var(--navy); line-height: 1.25; }
+      .cb-hero strong { display: block; font-size: 21px; font-weight: 700; margin-top: 2px; }
+
+      .cb-row { display: flex; align-items: flex-end; gap: 10px; }
       .cb-row-user { justify-content: flex-end; }
-      .cb-mini {
-        flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px;
-        background: var(--navy); color: var(--orange);
-        display: grid; place-items: center; font-size: 10px; font-weight: 800;
-      }
       .cb-bubble {
-        max-width: 82%; padding: 11px 14px;
+        max-width: 84%; padding: 13px 16px;
         font-size: 14px; line-height: 1.55; overflow-wrap: anywhere;
-        border-radius: 16px;
+        border-radius: 24px;
+        background: var(--glass); border: 1px solid var(--glass-line);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--glass-shadow);
       }
       .cb-bubble p { margin: 0; }
       .cb-bubble p + p, .cb-bubble p + ul, .cb-bubble ul + p { margin-top: 9px; }
-      .cb-bubble ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+      .cb-bubble ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
       .cb-bubble li { position: relative; padding-left: 18px; }
       .cb-bubble li::before {
         content: ""; position: absolute; left: 2px; top: .55em;
         width: 7px; height: 7px; border-radius: 50%; background: var(--orange);
       }
-      .cb-bot { background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
-      .cb-user { background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }
+      .cb-bot { background: var(--glass-strong); color: var(--ink); border-bottom-left-radius: 8px; }
+      .cb-user { color: var(--navy); font-weight: 500; border-bottom-right-radius: 8px; }
 
       .cb-cta {
         display: inline-flex; align-items: center; gap: 8px;
         margin-top: 12px; padding: 10px 16px;
         background: var(--orange); color: var(--navy);
         font-size: 13.5px; font-weight: 700; text-decoration: none;
-        border-radius: 10px; transition: background .2s ease;
+        border-radius: 999px; transition: background .2s ease;
       }
       .cb-cta:hover { background: var(--orange-dk); }
       .cb-cta svg { width: 15px; height: 15px; }
 
-      /* Suggestion buttons inside bot replies */
       .cb-inline-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
       .cb-inline-chips button {
-        padding: 7px 12px; background: #fff; color: var(--navy);
-        border: 1px solid #d5dde9; border-radius: 999px;
+        padding: 7px 12px; background: rgb(255 255 255 / 80%); color: var(--navy);
+        border: 1px solid #e3d9f0; border-radius: 999px;
         font-size: 12.5px; font-weight: 600; text-align: left;
         transition: border-color .2s ease, background .2s ease;
       }
       .cb-inline-chips button:hover { border-color: var(--orange); background: #fff6ea; }
 
       /* Typing indicator */
-      .cb-typing { display: flex; gap: 5px; padding: 15px 16px; }
+      .cb-typing { display: flex; gap: 5px; padding: 16px 18px; }
       .cb-typing span {
         width: 7px; height: 7px; border-radius: 50%; background: #9aa8bd;
         animation: cb-bounce 1s infinite ease-in-out;
@@ -161,46 +174,63 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
       .cb-typing span:nth-child(3) { animation-delay: .3s; }
       @keyframes cb-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
 
-      /* Quick replies */
+      /* Topic cards (like the Chat Files / Images / Translate cards) */
       .cb-chips {
-        display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
-        background: #fff; border-top: 1px solid var(--line); flex-shrink: 0;
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+        padding: 6px 16px 12px; flex-shrink: 0;
       }
-      /* After the first question: stay wrapped and visible, just smaller */
-      .cb-chips[data-compact="true"] { max-height: 84px; overflow-y: auto; gap: 6px; padding: 8px 16px; }
-      .cb-chips[data-compact="true"] button { padding: 6px 12px; font-size: 12.5px; }
       .cb-chips button {
-        flex: 0 0 auto; padding: 8px 14px;
-        background: #fff; color: var(--navy);
-        border: 1px solid #d5dde9; border-radius: 999px;
-        font-size: 13px; font-weight: 600; white-space: nowrap;
-        transition: border-color .2s ease, background .2s ease;
+        min-width: 0; height: 76px; padding: 10px;
+        display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+        text-align: left; font-size: 12.5px; font-weight: 600; line-height: 1.25; color: var(--navy);
+        background: var(--glass); border: 1px solid var(--glass-line); border-radius: 20px;
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--glass-shadow);
+        transition: transform .2s ease, background .2s ease, height .2s ease;
       }
-      .cb-chips button:hover { border-color: var(--orange); background: #fff6ea; }
+      .cb-chips button:hover { background: var(--glass-strong); transform: translateY(-2px); }
+      .cb-chip-ic {
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--navy); color: #fff; display: grid; place-items: center;
+      }
+      .cb-chip-ic svg { width: 14px; height: 14px; }
+      /* After the first question the cards shrink into slim pills */
+      .cb-chips[data-compact="true"] { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
+      .cb-chips[data-compact="true"] button {
+        width: auto; height: 34px; flex-direction: row; align-items: center; gap: 6px;
+        padding: 4px 12px 4px 4px; border-radius: 999px; white-space: nowrap; font-size: 12.5px;
+      }
+      .cb-chips[data-compact="true"] .cb-chip-ic { width: 24px; height: 24px; }
+      .cb-chips[data-compact="true"] .cb-chip-ic svg { width: 12px; height: 12px; }
 
       /* Input */
-      .cb-form { display: flex; gap: 8px; padding: 4px 16px 12px; background: #fff; flex-shrink: 0; margin: 0; }
+      .cb-form {
+        display: flex; align-items: center; gap: 8px; margin: 0 16px;
+        padding: 6px 6px 6px 18px; flex-shrink: 0;
+        background: var(--glass-strong); border: 1px solid var(--glass-line); border-radius: 999px;
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--glass-shadow);
+      }
+      .cb-form:focus-within { border-color: var(--orange); }
       .cb-form input {
-        flex: 1; min-width: 0; height: 44px; padding: 0 16px; margin: 0;
-        border: 1px solid #d5dde9; border-radius: 12px;
-        background: var(--bg); color: var(--ink); font-size: 14px;
-        transition: border-color .2s ease, background .2s ease;
+        flex: 1; min-width: 0; height: 38px; padding: 0; margin: 0;
+        border: 0; background: transparent; color: var(--ink); font-size: 14px;
       }
       .cb-form input::placeholder { color: #8a97ab; }
-      .cb-form input:focus { outline: none; border-color: var(--orange); background: #fff; }
+      .cb-form input:focus { outline: none; }
       .cb-form button {
-        flex: 0 0 44px; width: 44px; height: 44px; border-radius: 12px;
+        flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%;
         background: var(--navy); color: #fff;
         display: grid; place-items: center; transition: background .2s ease;
       }
       .cb-form button:hover { background: var(--navy-2); }
-      .cb-form button svg { width: 18px; height: 18px; }
-      .cb-foot { padding: 0 16px 12px; background: #fff; text-align: center; font-size: 11px; color: var(--muted); flex-shrink: 0; }
+      .cb-form button svg { width: 17px; height: 17px; }
+      .cb-foot { padding: 8px 16px 12px; text-align: center; font-size: 11px; color: var(--muted); flex-shrink: 0; }
 
       @media (max-width: 480px) {
         .cb-chatbot { right: 14px; bottom: 14px; }
         .cb-launcher { width: 56px; height: 56px; }
-        .cb-window { position: fixed; right: 10px; left: 10px; bottom: 80px; width: auto; height: min(600px, calc(100dvh - 100px)); }
+        .cb-window { position: fixed; right: 10px; left: 10px; bottom: 80px; width: auto; height: min(640px, calc(100dvh - 100px)); }
       }
       @media (prefers-reduced-motion: reduce) {
         .cb-chatbot * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -210,38 +240,49 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
     <div class="cb-chatbot">
       <section class="cb-window" data-chat-window role="dialog" aria-label="CaseBridge chat assistant" aria-hidden="true">
         <header class="cb-header">
-          <div class="cb-avatar" aria-hidden="true">CB</div>
-          <div class="cb-title">
-            <strong>CaseBridge Assistant</strong>
-            <span><i></i>Online now</span>
-          </div>
+          <button class="cb-icon-btn" type="button" data-chat-reset aria-label="Start a new chat">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+          </button>
+          <h2>CaseBridge Chat</h2>
           <button class="cb-icon-btn" type="button" data-chat-close aria-label="Close chat">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
         </header>
 
         <div class="cb-messages" data-chat-messages role="log" aria-live="polite">
-          <div class="cb-row cb-row-bot">
-            <div class="cb-mini" aria-hidden="true">CB</div>
-            <div class="cb-bubble cb-bot">
-              <p>Hi, welcome to CaseBridge! 👋</p>
-              <p>I can answer questions about our legal support training and how to enroll. Pick a topic or type your own question.</p>
-            </div>
+          <div class="cb-hero" data-chat-hero>
+            <div data-avatar-slot="lg"></div>
+            <p>Hi, welcome to CaseBridge! 👋<strong>How can I help you?</strong></p>
           </div>
         </div>
 
         <div class="cb-chips" data-chat-suggestions aria-label="Suggested questions">
-          <button type="button" data-question="What training programs do you offer?">Training programs</button>
-          <button type="button" data-question="Do I need a legal background?">Legal background</button>
-          <button type="button" data-question="What are the enrollment benefits?">Benefits</button>
-          <button type="button" data-question="Do you offer job opportunities?">Job opportunities</button>
-          <button type="button" data-question="How can I enroll?">How to enroll</button>
+          <button type="button" data-question="What training programs do you offer?">
+            <span class="cb-chip-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5v-14zM5 19.5A1.5 1.5 0 0 0 6.5 21H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Training programs</span>
+          </button>
+          <button type="button" data-question="Do I need a legal background?">
+            <span class="cb-chip-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0L5 8zm14 0l-2.5 6a3 3 0 0 0 5 0L19 8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Legal background</span>
+          </button>
+          <button type="button" data-question="What are the enrollment benefits?">
+            <span class="cb-chip-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span>Benefits</span>
+          </button>
+          <button type="button" data-question="Do you offer job opportunities?">
+            <span class="cb-chip-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16v11H4V8zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Job opportunities</span>
+          </button>
+          <button type="button" data-question="How can I enroll?">
+            <span class="cb-chip-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>How to enroll</span>
+          </button>
         </div>
 
         <form class="cb-form" data-chat-form>
-          <input type="text" data-chat-input placeholder="Ask a question…" aria-label="Type your question" autocomplete="off" maxlength="300" />
+          <input type="text" data-chat-input placeholder="Ask me anything ..." aria-label="Type your question" autocomplete="off" maxlength="300" />
           <button type="submit" aria-label="Send message">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </form>
         <div class="cb-foot">Automated assistant. For specifics, our team is happy to help.</div>
@@ -271,16 +312,36 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
     shadow.append(host.querySelector('template').content.cloneNode(true));
 
     const orientationUrl = host.dataset.orientationUrl;
+    const avatarUrl = (host.dataset.avatarUrl || '').trim();
     const $ = (s) => shadow.querySelector(s);
     const root = $('.cb-chatbot');
     const windowEl = $('[data-chat-window]');
     const openButton = $('[data-chat-open]');
     const closeButton = $('[data-chat-close]');
+    const resetButton = $('[data-chat-reset]');
     const messages = $('[data-chat-messages]');
     const form = $('[data-chat-form]');
     const input = $('[data-chat-input]');
     const suggestions = $('[data-chat-suggestions]');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Profile photo with a "CB" monogram fallback if no photo is set or it fails to load
+    const makeAvatar = (size) => {
+      const el = document.createElement('div');
+      el.className = `cb-photo cb-photo-${size}`;
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = 'CB';
+      if (avatarUrl) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.src = avatarUrl;
+        img.addEventListener('load', () => { el.textContent = ''; el.append(img); });
+      }
+      return el;
+    };
+    shadow.querySelectorAll('[data-avatar-slot]').forEach((slot) => {
+      slot.replaceWith(makeAvatar(slot.dataset.avatarSlot));
+    });
 
     // cta: true adds an "orientation seat" button under the answer
     const answers = [
@@ -294,7 +355,7 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
         cta: true
       },
       {
-        keys: ['benefit', 'included', 'what do i get', 'features'],
+        keys: ['benefit', 'benefits', 'included', 'what do i get', 'features'],
         answer: 'Enrollment benefits include:\n\n• Self-paced modules and recorded lessons\n• Live sessions, depending on your program\n• Hands-on practice with at least two CRM platforms\n• Mock calls and interview practice\n• Free HIPAA training and certification\n• Coaching and support\n• Resume and video introduction assistance\n\nSome additional opportunities may be available to eligible trainees.'
       },
       {
@@ -403,13 +464,7 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
     const makeRow = (type) => {
       const row = document.createElement('div');
       row.className = `cb-row cb-row-${type}`;
-      if (type === 'bot') {
-        const mini = document.createElement('div');
-        mini.className = 'cb-mini';
-        mini.setAttribute('aria-hidden', 'true');
-        mini.textContent = 'CB';
-        row.append(mini);
-      }
+      if (type === 'bot') row.append(makeAvatar('sm'));
       return row;
     };
 
@@ -540,7 +595,7 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
       busy = true;
 
       addUser(value);
-      suggestions.dataset.compact = 'true'; // chips shrink but stay visible
+      suggestions.dataset.compact = 'true'; // cards shrink into pills but stay visible
       const typing = showTyping();
       const delay = reduceMotion ? 0 : 650;
 
@@ -549,6 +604,14 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
         addBot(getAnswer(value));
         busy = false;
       }, delay);
+    };
+
+    // Start a fresh conversation (keeps the greeting)
+    const resetChat = () => {
+      messages.querySelectorAll('.cb-row').forEach((r) => r.remove());
+      delete suggestions.dataset.compact;
+      fallbackIndex = 0;
+      messages.scrollTo({ top: 0 });
     };
 
     const setOpen = (open) => {
@@ -562,6 +625,7 @@ const orientationUrl = "https://1b759a57-2bf4-4a53-ba26-cbcb489d8d05.vibe-coding
 
     openButton.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
     closeButton.addEventListener('click', () => setOpen(false));
+    resetButton.addEventListener('click', resetChat);
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
