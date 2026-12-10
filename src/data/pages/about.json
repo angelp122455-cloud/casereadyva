@@ -1,0 +1,12 @@
+{
+  "seo": {
+    "title": "Meet Our Coaches & Success Stories - CaseBridge",
+    "description": "Meet the CaseBridge coaches and explore sample graduate career journeys."
+  },
+  "heading": "Meet Our Coaches",
+  "sections": [
+    { "id": "navbar", "variant": "floating" },
+    { "id": "about", "variant": "default" },
+    { "id": "footer", "variant": "nova" }
+  ]
+}

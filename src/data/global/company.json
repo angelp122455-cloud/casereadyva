@@ -1,0 +1,36 @@
+{
+  "fullName": "",
+  "name": "Nova",
+  "branding": {
+    "icon": "",
+    "font": "",
+    "tagline": "",
+    "logoImage": "/assets/images/t001-nova/caselogo.png",
+    "favicon": "/assets/images/t001-nova/caselogo.png",
+    "logoSuffix": "Logo"
+  },
+  "address": "123 Example Street, 00-001 Warsaw",
+  "zipCode": "00-001",
+  "city": "Warsaw",
+  "phone": "+48 123 456 789",
+  "email": "contact@yourcompany.com",
+  "hours": "Mon-Fri: 8:00 AM - 9:00 PM",
+  "nip": "1234567890",
+  "krs": "0000123456",
+  "regon": "",
+  "siteUrl": "https://yourcompany.com",
+  "smtp": {
+    "smtpHost": "smtp.example.com",
+    "smtpPort": 587,
+    "smtpUser": "noreply@yourcompany.com",
+    "smtpPass": ""
+  },
+  "socials": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "twitter": ""
+  }
+}
+
+

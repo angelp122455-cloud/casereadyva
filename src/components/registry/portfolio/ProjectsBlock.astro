@@ -1,0 +1,616 @@
+---
+import Section from "@components/ui/layout/Section.astro";
+import Container from "@components/ui/layout/Container.astro";
+import Heading from "@components/ui/atoms/Heading.astro";
+import Text from "@components/ui/atoms/Text.astro";
+import SmartImage from "@components/ui/atoms/SmartImage.astro";
+import jsonData from "@data/sections/nova-projects.json";
+import { ACTIVE_TEMPLATE } from "@config/template";
+
+type Project = { category: string; title: string; image: string; alt: string };
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  linkLabel?: string;
+  linkHref?: string;
+  items?: Project[];
+  class?: string;
+}
+const props = Astro.props as Props;
+const fallback = ACTIVE_TEMPLATE === "nova" ? undefined : jsonData;
+const eyebrow = props.eyebrow ?? (fallback as any)?.eyebrow;
+const title = props.title ?? fallback?.title;
+const description = props.description ?? fallback?.description;
+const linkLabel = props.linkLabel ?? fallback?.linkLabel;
+const linkHref = props.linkHref ?? fallback?.linkHref;
+const items = props.items ?? fallback?.items ?? [];
+---
+
+<Section id="realizacje" tone="page" class:list={["relative z-[1] -mt-4 rounded-t-[var(--rounded-lg)] pb-16", props.class]}>
+  <Container class="w-full max-w-none px-[clamp(1.5rem,5vw,5rem)]">
+
+    <div class="projects-intro">
+      <div>
+        {eyebrow && (
+          <Text tag="p" variant="accent-label" class="projects-eyebrow font-sans font-semibold tracking-[0.18em]">{eyebrow}</Text>
+        )}
+        <Heading tag="h2" variant="section-title">{title}</Heading>
+      </div>
+      <div>
+        <Text variant="lead">{description}</Text>
+
+        <div class="cta-wrap">
+          <!-- 3D mascot sitting on top of the button -->
+          <div class="cta-buddy" data-cta-buddy role="status" aria-live="polite">
+            <div class="cta-buddy__bubble">
+              <strong>Hi there! 👋</strong>
+              <span>Click here to grab your FREE orientation seat!</span>
+            </div>
+
+            <div class="cta-buddy__stage" aria-hidden="true">
+              <div class="cta-buddy__shadow"></div>
+              <svg class="cta-buddy__char" viewBox="0 0 120 140" width="78" height="91">
+                <defs>
+                  <linearGradient id="cb-head" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="60%" stop-color="#eef2f9" />
+                    <stop offset="100%" stop-color="#c9d4e6" />
+                  </linearGradient>
+                  <linearGradient id="cb-body" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#d3dcec" />
+                  </linearGradient>
+                  <linearGradient id="cb-visor" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2b4172" />
+                    <stop offset="100%" stop-color="#0a1226" />
+                  </linearGradient>
+                  <radialGradient id="cb-orange" cx="35%" cy="30%" r="75%">
+                    <stop offset="0%" stop-color="#ffd089" />
+                    <stop offset="50%" stop-color="#ff9a1f" />
+                    <stop offset="100%" stop-color="#e06f00" />
+                  </radialGradient>
+                  <filter id="cb-glow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="2.2" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                </defs>
+
+                <!-- antenna -->
+                <path d="M60 15V8" stroke="#9fb0cf" stroke-width="3" stroke-linecap="round" />
+                <circle class="cta-buddy__beacon" cx="60" cy="6" r="5" fill="url(#cb-orange)" filter="url(#cb-glow)" />
+
+                <!-- left arm (resting) -->
+                <path d="M42 96C30 99 23 106 22 116" stroke="url(#cb-body)" stroke-width="9" fill="none" stroke-linecap="round" />
+                <circle cx="22" cy="118" r="6" fill="url(#cb-body)" />
+
+                <!-- torso -->
+                <rect x="38" y="82" width="44" height="40" rx="19" fill="url(#cb-body)" />
+                <circle cx="60" cy="102" r="7.5" fill="#12213f" />
+                <circle class="cta-buddy__core" cx="60" cy="102" r="4" fill="url(#cb-orange)" filter="url(#cb-glow)" />
+
+                <!-- head -->
+                <rect x="20" y="16" width="80" height="64" rx="30" fill="url(#cb-head)" stroke="rgba(18,33,63,0.10)" />
+                <!-- ear pods (headset) -->
+                <rect x="11" y="38" width="12" height="24" rx="6" fill="url(#cb-orange)" />
+                <rect x="97" y="38" width="12" height="24" rx="6" fill="url(#cb-orange)" />
+                <path d="M17 38C17 22 30 14 44 14" stroke="#9fb0cf" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7" />
+                <!-- mic boom -->
+                <path d="M16 60C15 76 30 82 46 75" stroke="#12213f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <circle cx="47" cy="75" r="3.4" fill="url(#cb-orange)" />
+
+                <!-- visor -->
+                <rect x="30" y="27" width="60" height="38" rx="19" fill="url(#cb-visor)" />
+                <path d="M40 31C52 28 70 28 82 33C72 36 52 36 40 31Z" fill="#fff" opacity=".16" />
+
+                <!-- eyes + smile -->
+                <g class="cta-buddy__eyes">
+                  <ellipse cx="48" cy="45" rx="5" ry="6.5" fill="#ffa21f" filter="url(#cb-glow)" />
+                  <ellipse cx="72" cy="45" rx="5" ry="6.5" fill="#ffa21f" filter="url(#cb-glow)" />
+                </g>
+                <path d="M54 55C57 59 63 59 66 55" stroke="#ffa21f" stroke-width="2.4" fill="none" stroke-linecap="round" />
+
+                <!-- waving arm (right) -->
+                <g class="cta-buddy__arm">
+                  <path d="M78 96C92 95 101 86 103 72" stroke="url(#cb-body)" stroke-width="9" fill="none" stroke-linecap="round" />
+                  <circle cx="103" cy="68" r="7" fill="url(#cb-body)" stroke="rgba(18,33,63,0.10)" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <a class="projects-link group" href={linkHref} target="_blank" rel="noopener noreferrer" data-cta-link>
+            <Text tag="span" variant="body" class="transition-transform duration-300 ease-out group-hover:-translate-x-1 motion-reduce:transition-none">{linkLabel}</Text>
+            <span class="inline-flex size-5 items-center justify-center leading-none transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+      {items.map((item) => (
+        <a class="project-card__link group" href={linkHref}>
+          <article class="project-card">
+          <figure>
+            <SmartImage src={item.image} alt={item.alt} width={1280} height={800} loading="lazy" class="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02] motion-reduce:transition-none" />
+            <figcaption class="project-card__overlay">
+              <Heading tag="h3" variant="feature-title" class="project-card__title">{item.title}</Heading>
+              <span class="project-card__arrow overflow-hidden" aria-hidden="true">
+                <span class="relative flex size-5 items-center justify-center leading-none">
+                  <span class="absolute inset-0 flex items-center justify-center leading-none transition-transform duration-300 ease-out group-hover:translate-x-[140%] group-hover:-translate-y-[140%] motion-reduce:transition-none">↗</span>
+                  <span class="absolute inset-0 flex items-center justify-center leading-none -translate-x-[140%] translate-y-[140%] transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:transition-none">↗</span>
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+          </article>
+        </a>
+      ))}
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .projects-intro {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .projects-intro > div:first-child {
+    min-width: 0;
+  }
+
+  .projects-intro > div:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .projects-intro :global(.ui-type-section-title) {
+    max-width: 37rem;
+  }
+
+  /* EYEBROW (:global is needed because Text is a child component) */
+  .projects-intro :global(.projects-eyebrow) {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #B45F06;
+  }
+
+  /* ORANGE BUTTON LINK */
+  .projects-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.75rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffa21f 0%, #ff8a00 55%, #f27a00 100%);
+    color: #12213f;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 12px 28px -8px rgba(255, 138, 0, 0.45);
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms ease, filter 250ms ease;
+    animation: nova-cta-pulse 3s ease-out 1.5s infinite;
+  }
+
+  /* light sweep across the button */
+  .projects-link::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+    transform: skewX(-20deg);
+    animation: nova-cta-shine 4.5s ease-in-out 2s infinite;
+  }
+
+  /* arrow gently nudges forward */
+  .projects-link > span:last-child {
+    position: relative;
+    animation: nova-cta-arrow 2.2s ease-in-out infinite;
+  }
+
+  /* keeps the text dark, even if the Text component sets its own colour */
+  .projects-link :global(span) {
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  .projects-link:hover,
+  .projects-link:focus-visible {
+    color: #12213f;
+    filter: brightness(1.06);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 18px 36px -8px rgba(255, 138, 0, 0.6);
+    animation: none;
+  }
+
+  .projects-link:hover::after,
+  .projects-link:hover > span:last-child {
+    animation-play-state: paused;
+  }
+
+  .projects-link:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+
+  .projects-link:focus-visible {
+    outline: 3px solid #12213f;
+    outline-offset: 3px;
+  }
+
+  @keyframes nova-cta-pulse {
+    0% {
+      box-shadow: 0 12px 28px -8px rgba(255, 138, 0, 0.45), 0 0 0 0 rgba(255, 138, 0, 0.5);
+    }
+    70%, 100% {
+      box-shadow: 0 12px 28px -8px rgba(255, 138, 0, 0.45), 0 0 0 18px rgba(255, 138, 0, 0);
+    }
+  }
+
+  @keyframes nova-cta-shine {
+    0%, 55% { left: -60%; }
+    100%    { left: 130%; }
+  }
+
+  @keyframes nova-cta-arrow {
+    0%, 100% { left: 0; }
+    50%      { left: 5px; }
+  }
+
+  /* ---------- 3D MASCOT SITTING ON THE BUTTON ---------- */
+  .cta-wrap {
+    position: relative;
+    display: inline-block;
+    /* room for the mascot above the button */
+    margin-top: 5.25rem;
+  }
+
+  .cta-buddy {
+    position: absolute;
+    right: 2.2rem;
+    bottom: calc(100% - 0.6rem); /* feet rest on the button's top edge */
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.35rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(18px) scale(0.5);
+    transform-origin: 80% 100%;
+  }
+
+  .cta-buddy.is-visible {
+    animation: cta-buddy-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .cta-buddy.is-hiding {
+    animation: cta-buddy-out 0.3s ease-in forwards;
+  }
+
+  /* speech bubble */
+  .cta-buddy__bubble {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    width: max-content;
+    max-width: 19rem;
+    margin-bottom: 0.7rem;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.1rem;
+    background: linear-gradient(135deg, #1d3260, #12213f);
+    color: #fff;
+    text-align: left;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    box-shadow: 0 18px 36px -12px rgba(18, 33, 63, 0.6);
+    pointer-events: auto;
+    transform-origin: 100% 100%;
+    animation: cta-bubble-float 3.6s ease-in-out infinite;
+  }
+
+  .cta-buddy__bubble strong {
+    font-size: 0.92rem;
+    color: #ffb13d;
+  }
+
+  /* bubble tail pointing at the mascot */
+  .cta-buddy__bubble::after {
+    content: "";
+    position: absolute;
+    right: -8px;
+    bottom: 1rem;
+    width: 13px;
+    height: 13px;
+    background: #12213f;
+    transform: rotate(45deg);
+  }
+
+  .cta-buddy__close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.35rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #12213f;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 150ms ease, background-color 150ms ease;
+  }
+
+  .cta-buddy__close:hover,
+  .cta-buddy__close:focus-visible {
+    opacity: 1;
+    background: rgba(18, 33, 63, 0.08);
+  }
+
+  /* 3D stage */
+  .cta-buddy__stage {
+    position: relative;
+    flex: none;
+    perspective: 520px;
+    pointer-events: none; /* clicks go straight through to the button */
+  }
+
+  .cta-buddy__char {
+    display: block;
+    overflow: visible;
+    transform-origin: 50% 95%;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 8px 8px rgba(18, 33, 63, 0.28));
+    animation: cta-buddy-swing 4s ease-in-out infinite;
+  }
+
+  /* contact shadow on the button */
+  .cta-buddy__shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 52px;
+    height: 9px;
+    margin-left: -26px;
+    border-radius: 50%;
+    background: rgba(18, 33, 63, 0.4);
+    filter: blur(4px);
+    animation: cta-buddy-shadow 4s ease-in-out infinite;
+  }
+
+  .cta-buddy__arm {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: cta-buddy-wave 0.9s ease-in-out infinite;
+  }
+
+  .cta-buddy__beacon,
+  .cta-buddy__core {
+    animation: cta-buddy-beacon 1.8s ease-in-out infinite;
+  }
+
+  .cta-buddy__eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cta-buddy-blink 4s infinite;
+  }
+
+  @keyframes cta-buddy-pop {
+    0%   { opacity: 0; transform: translateY(18px) scale(0.5); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes cta-buddy-out {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to   { opacity: 0; transform: translateY(10px) scale(0.8); }
+  }
+
+  /* hovers and gently turns in 3D */
+  @keyframes cta-buddy-swing {
+    0%, 100% { transform: translateY(0) rotateY(-16deg) rotateZ(-1.5deg); }
+    50%      { transform: translateY(-8px) rotateY(16deg) rotateZ(1.5deg); }
+  }
+
+  @keyframes cta-buddy-beacon {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.45; }
+  }
+
+  @keyframes cta-buddy-shadow {
+    0%, 100% { transform: scaleX(1); opacity: 1; }
+    50%      { transform: scaleX(0.7); opacity: 0.5; }
+  }
+
+  @keyframes cta-buddy-wave {
+    0%, 100% { transform: rotate(8deg); }
+    50%      { transform: rotate(-32deg); }
+  }
+
+  @keyframes cta-buddy-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96%           { transform: scaleY(0.1); }
+  }
+
+  @keyframes cta-bubble-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+  }
+
+  @media (max-width: 47.99rem) {
+    .cta-buddy {
+      right: 1.25rem;
+    }
+
+    .cta-wrap {
+      margin-top: 6.75rem;
+    }
+
+    .cta-buddy__bubble {
+      max-width: 12rem;
+    }
+  }
+
+  /* ---------- GRID / CARDS ---------- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .project-card {
+    min-width: 0;
+  }
+
+  .project-card__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .project-card__link:focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 3px;
+  }
+
+  .project-card figure {
+    position: relative;
+    display: grid;
+    aspect-ratio: 3 / 2;
+    margin: 0;
+    overflow: hidden;
+    place-items: center;
+    border-radius: var(--ui-radius-lg);
+    background: var(--color-surface-container-low);
+  }
+
+  .project-card figure :global(picture),
+  .project-card figure :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .project-card figure :global(img) {
+    object-fit: cover;
+  }
+
+  .project-card__overlay {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.72) 100%);
+    color: var(--color-surface);
+  }
+
+  .project-card__title {
+    max-width: 75%;
+    margin: 0;
+    color: inherit;
+    text-align: left;
+  }
+
+  .project-card__arrow {
+    display: grid;
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 0.45);
+    border-radius: 999px;
+    background: var(--color-brand-accent);
+    color: var(--color-brand-dark);
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  @media (min-width: 48rem) {
+    .projects-intro {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2.75rem;
+    }
+
+    .projects-intro > div:last-child {
+      align-self: end;
+      align-items: flex-end;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1.38fr 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .project-card figure {
+      height: clamp(22rem, 34vw, 32rem);
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .projects-link,
+    .projects-link::after,
+    .projects-link > span:last-child {
+      animation: none;
+      transition: none;
+    }
+
+    .projects-link:hover,
+    .projects-link:focus-visible {
+      transform: none;
+    }
+
+    .cta-buddy,
+    .cta-buddy__bubble,
+    .cta-buddy__char,
+    .cta-buddy__shadow,
+    .cta-buddy__arm,
+    .cta-buddy__beacon,
+    .cta-buddy__core,
+    .cta-buddy__eyes {
+      animation: none !important;
+    }
+
+    .cta-buddy.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Mascot pops up when the button scrolls into view, then stays and keeps waving
+  const buddy = document.querySelector<HTMLElement>("[data-cta-buddy]");
+
+  if (buddy) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          setTimeout(() => buddy.classList.add("is-visible"), 1000);
+        }
+      },
+      { threshold: 0.6 }
+    );
+    io.observe(buddy.parentElement as Element);
+  }
+</script>

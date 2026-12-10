@@ -1,0 +1,17 @@
+{
+  "eyebrow": "STRATEGIA / DESIGN / TECHNOLOGIA",
+  "heading": "Nowe możliwości dla",
+  "headingAccent": "ambitnych marek",
+  "subheading": "Learn the skills. Start your Legal VA career. Get connected to real opportunities.",
+  "description": "Tworzymy nowoczesne strony internetowe, które wzmacniają wizerunek, przyciągają klientów i realnie wspierają rozwój biznesu.",
+  "primaryCTA": { "label": "Rozpocznij projekt", "href": "/kontakt/" },
+  "secondaryCTA": { "label": "Request a Legal VA Talent Pool", "href": "/talent-pool" },
+  "image": "/assets/images/t001-nova/1.jpg",
+  "imageAlt": "Strateg pracujący przy laptopie",
+  "stats": [
+    { "value": "2000+", "label": "Zrealizowanych projektów" },
+    { "value": "10+", "label": "Lat doświadczenia" },
+    { "value": "800+", "label": "Godzin pracy nad produktem" },
+    { "value": "150M+", "label": "Przychodu u naszych klientów" }
+  ]
+}

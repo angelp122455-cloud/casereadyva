@@ -1,0 +1,326 @@
+---
+import Layout from "@layouts/Layout.astro";
+
+const steps = [
+  ["Send an inquiry", "Tell us what you need assistance with."],
+  ["Review payment details", "Choose from the displayed payment QR codes."],
+  ["Prepare your receipt", "Select your payment receipt in the form."],
+];
+---
+
+<Layout
+  title="Contact Us | CaseReadyVA"
+  description="Contact CaseReadyVA and view payment instructions."
+  theme="nova"
+  locale="en"
+  lang="en"
+>
+  <main class="contact-page">
+    <canvas id="bg-3d" aria-hidden="true"></canvas>
+
+    <section class="contact-hero">
+      <h1>Your legal VA <span>career starts here.</span></h1>
+      <p>Ready to learn in-demand skills and get paid in dollars? Enroll now and we'll guide you every step of the way. <strong>Be a Case Ready VA today.</strong></  p>
+    </section>
+
+    <section class="contact-container">
+      <div class="card contact-form-card">
+       <h2>Reserve your slot</h2>
+<p class="lead">Fill in your details and our team will reach out within 24 hours with the program schedules and your assigned coach.</p>
+
+        <form id="static-contact-form">
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" name="name" placeholder="Enter your full name" autocomplete="name" required />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="How can we help you?" required></textarea>
+          </div>
+
+          <hr />
+
+          <h2>Payment QR codes</h2>
+          <p class="lead">Use Previous and Next to view the payment options.</p>
+
+          <div class="qr-viewer">
+            <div class="qr-frame">
+              <img id="qr-image" src="/assets/images/t001-nova/q1.png" alt="Payment QR code 1" />
+            </div>
+            <p id="qr-counter" aria-live="polite">QR code 1 of 3</p>
+            <div class="qr-controls">
+              <button type="button" id="qr-prev">Previous</button>
+              <button type="button" id="qr-next">Next</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="receipt">Upload payment receipt</label>
+            <div class="receipt-upload">
+              <input type="file" id="receipt" name="receipt" accept=".png,.jpg,.jpeg,.pdf" />
+              <small>Accepted formats: JPG, PNG, or PDF.</small>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-button">Secure my slot</button>
+
+          <div id="success-message" class="success-message" role="status" hidden>
+            <strong>✓ Submission successful!</strong>
+            <p>This is a demo confirmation. Your information has not been sent.</p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="card contact-info">
+        <h2>We’re here to help.</h2>
+        <p>Whether you have questions about our programs, enrollment, or payment instructions, we’re ready to assist you.</p>
+        <ol>
+          {steps.map(([title, text]) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .contact-page {
+    --ink: #101c2e;
+    --muted: #5d6b7f;
+    --gold: #e8bd78;
+    --blue: #2c5684;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: 56px 24px;
+    background: #0b182c;
+    color: var(--ink);
+  }
+  #bg-3d {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  /* The canvas is clipped to the page so it never covers the header or footer */
+  .contact-page { clip-path: inset(0); }
+
+  .contact-hero { max-width: 780px; margin: 0 auto 60px; text-align: center; color: #fff; }
+  .contact-hero h1 { margin: 0; color: #fff; font-size: clamp(40px, 6.5vw, 72px); font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; }
+  .contact-hero h1 span { color: inherit; }
+  .contact-hero p { max-width: 540px; margin: 22px auto 0; color: #bdcbe0; font-size: 17px; line-height: 1.7; }
+
+  .contact-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.75fr);
+    gap: 28px;
+    max-width: 1120px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .card { padding: 40px; border-radius: 14px; }
+  .contact-form-card { background: #fff; }
+  h2 { margin: 0 0 8px; font-size: 26px; font-weight: 650; letter-spacing: -0.02em; }
+  .contact-form-card h2 { color: var(--ink); }
+  .lead { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  .field { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; }
+  label { color: var(--ink); font-size: 13px; font-weight: 650; }
+  input, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid #d5deea;
+    border-radius: 11px;
+    background: #f8fafc;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(44, 86, 132, 0.15); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  hr { margin: 36px 0; border: 0; border-top: 1px solid #e4e9f0; }
+
+  .qr-viewer { max-width: 400px; margin: 18px auto 0; padding: 16px; border-radius: 16px; background: #f7f9fb; text-align: center; }
+  .qr-frame { width: min(100%, 230px); margin: auto; padding: 10px; box-sizing: border-box; border-radius: 16px; background: #fff; border: 1px solid #e4e9f0; }
+  .qr-frame img { display: block; width: 100%; height: 230px; object-fit: contain; }
+  #qr-counter { margin: 10px 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+  .qr-controls { display: flex; justify-content: center; gap: 12px; }
+  .qr-controls button { min-width: 90px; padding: 8px 14px; border: 1px solid #cdd8e6; border-radius: 99px; background: #fff; color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .qr-controls button:hover { border-color: var(--blue); }
+
+  .receipt-upload { padding: 12px; border: 1.5px dashed #b9c7da; border-radius: 12px; }
+  .receipt-upload input { padding: 0; border: 0; background: none; }
+  .receipt-upload input::file-selector-button { margin-right: 10px; padding: 7px 12px; border: 0; border-radius: 8px; background: #e5edf7; color: var(--ink); font-weight: 600; cursor: pointer; }
+  small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+
+  .submit-button { width: 100%; margin-top: 30px; padding: 17px; border: 0; border-radius: 99px; background: #ff8a00; color: #14213a; font-family: inherit; font-size: 15px; font-weight: 650; cursor: pointer; transition: transform 0.2s; }
+  .submit-button:hover { transform: translateY(-2px); }
+  button:focus-visible, input[type="file"]:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .success-message { margin-top: 20px; padding: 17px; border: 1px solid #b9dfc7; border-radius: 11px; background: #f0faf3; color: #24643b; font-size: 14px; }
+  .success-message p { margin: 6px 0 0; }
+
+  .contact-info { position: sticky; top: 24px; color: #fff; }
+  .contact-info h2 { color: #fff; font-size: 29px; }
+  .contact-info > p { color: #c7d4e6; font-size: 14px; line-height: 1.7; }
+  ol { margin: 30px 0 0; padding: 28px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.16); list-style: none; counter-reset: step; }
+  li { position: relative; min-height: 62px; margin-top: 18px; padding-left: 50px; counter-increment: step; }
+  li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; color: #fff; font-size: 13px; }
+  li h3 { margin: 2px 0 6px; color: #fff; font-size: 15px; }
+  li p { margin: 0; color: #c7d4e6; font-size: 13px; line-height: 1.6; }
+
+  @media (max-width: 850px) {
+    .contact-container { grid-template-columns: 1fr; }
+    .contact-info { position: static; }
+  }
+  @media (max-width: 600px) {
+    .contact-page { padding: 36px 14px; }
+    .card { padding: 26px 18px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .qr-viewer { padding: 14px; }
+    .qr-frame img { height: 210px; }
+  }
+  .contact-hero h1 { color: #ff8a00; }
+</style>
+
+<style is:global>
+  /* Remove the white gap at the top */
+  html:has(.contact-page),
+  body:has(.contact-page) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #0b182c !important;
+  }
+  body:has(.contact-page) :has(> .contact-page),
+  .contact-page {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+  }
+  body:has(.contact-page) :has(> .contact-page) {
+    padding-top: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Hide the site header and footer on this page only */
+  body:has(.contact-page) :is(header, nav, footer) {
+    display: none !important;
+  }
+</style>
+
+<script>
+  // 3D silk ribbon: fine strands that twist in depth (no libraries)
+  const canvas = document.querySelector<HTMLCanvasElement>("#bg-3d");
+  const ctx = canvas?.getContext("2d");
+
+  if (canvas && ctx) {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, pointerY = 0, tiltY = 0;
+
+    const draw = (time: number) => {
+      const t = time * 0.00025;
+      const strands = w < 600 ? 28 : 56;
+      tiltY += (pointerY - tiltY) * 0.03;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+
+      const color = ctx.createLinearGradient(0, 0, w, 0);
+      color.addColorStop(0, "#ff8a00");
+      color.addColorStop(0.5, "#6d5bd0");
+      color.addColorStop(1, "#27b5d8");
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+
+      for (let i = 0; i < strands; i++) {
+        const v = i / (strands - 1) - 0.5;
+        ctx.globalAlpha = 0.12 + (0.5 - Math.abs(v)) * 0.5;
+        ctx.beginPath();
+        for (let j = 0; j <= 90; j++) {
+          const u = j / 90;
+          const twist = u * 5 + t * 1.8;
+          const x = (u - 0.5) * w * 1.35;
+          const y = Math.sin(u * 4.2 + t) * h * 0.13 + v * Math.cos(twist) * h * 0.55 + tiltY;
+          const z = v * Math.sin(twist) * 500 + Math.cos(u * 3 + t) * 120;
+          const k = 900 / (900 + z);
+          const sx = w / 2 + x * k;
+          const sy = h * 0.52 + y * k;
+          j ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      if (!still) requestAnimationFrame(draw);
+    };
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * ratio;
+      canvas.height = h * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (still) draw(0);
+    };
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", (e) => {
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 90;
+    });
+    resize();
+    if (!still) requestAnimationFrame(draw);
+  }
+
+  // QR viewer and form
+  const qrImages = [
+  "/assets/images/t001-nova/q1.png",
+  "/assets/images/t001-nova/q2.png",
+  "/assets/images/t001-nova/q3.png",
+];
+  let currentQr = 0;
+
+  const qrImage = document.querySelector<HTMLImageElement>("#qr-image");
+  const qrCounter = document.querySelector<HTMLElement>("#qr-counter");
+  const form = document.querySelector<HTMLFormElement>("#static-contact-form");
+  const success = document.querySelector<HTMLElement>("#success-message");
+
+  function showQr(index: number) {
+    currentQr = (index + qrImages.length) % qrImages.length;
+    if (qrImage) {
+      qrImage.src = qrImages[currentQr];
+      qrImage.alt = `Payment QR code ${currentQr + 1}`;
+    }
+    if (qrCounter) qrCounter.textContent = `QR code ${currentQr + 1} of ${qrImages.length}`;
+  }
+
+  document.querySelector("#qr-prev")?.addEventListener("click", () => showQr(currentQr - 1));
+  document.querySelector("#qr-next")?.addEventListener("click", () => showQr(currentQr + 1));
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    form.reset();
+    showQr(0);
+    if (success) {
+      success.hidden = false;
+      success.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+</script>

@@ -1,0 +1,176 @@
+{
+  "en": {
+    "page": {
+      "title": "casereadyva",
+      "description": "We create modern websites that strengthen your image, attract clients and support business growth.",
+      "heading": "New possibilities for ambitious brands"
+    },
+    
+    "navigation": {
+      "menu": [
+        { "label": "Home", "href": "/" },
+        { "label": "Meet the coaches", "href": "/about" },
+        
+        { "label": "Training Programs", "href": "/success-stories" },
+        { "label": "Contact us", "href": "#contact" }
+      ],
+      "cta": {
+  "label": "Enroll Now",
+  "hoverLabel": "Let's talk",
+  "href": "/contact"
+},
+      "aria": {
+        "menuOpen": "Open navigation menu",
+        "menuClose": "Close menu",
+        "menuExpand": "Expand submenu",
+        "navMain": "Main navigation",
+        "drawer": "Navigation menu"
+      },
+      "languageLabel": "Choose language"
+    },
+    
+    "sections": {
+   "nova-hero-wireframe": {
+    "eyebrow": "LEGAL VA TRAINING CENTER",
+    "heading": "Trained Legal Talent Your Clients Can Count On.",
+    "headingAccent": "",
+    "subheading": "Learn the skills. Start your Legal VA career. Get connected to real opportunities.",
+    "description": "Casebridge trains aspiring Virtual Assistants to work with law firms. You learn by doing, practice on real CRM software, and get guidance from coaches who work in the industry every day.",
+    "primaryCTA": { "label": "Explore Training Programs", "href": "#programs" },
+    "secondaryCTA": { "label": "Request a Legal VA Talent Pool", "href": "https://casebridge.mysoftr.app/lead-form" },
+    "image": "/assets/images/t001-nova/1.jpg",
+    "imageAlt": "Strategist working at a laptop",
+    "stats": [
+      { "value": "Hands-on CRM", "label": "Practice on real platforms" },
+      { "value": "HIPAA Certification & Training", "label": "Free training included" },
+      { "value": "Mock Calls", "label": "Plus interview practice" },
+      { "value": "Small batches", "label": "Only 10 per live batch" },
+      { "value": "TESDA Accreditation", "label": "(Undergoing)" }
+    ]
+  },
+      "nova-projects": {
+        "eyebrow":"WHO CAN TRAIN WITH US",
+        "title": "No legal background? No Problem.",
+        "description": "What you already know can help you succeed in this industry. You bring the potential. We build the skills.",
+        "linkLabel": "Reserve Your FREE Orientation Seat",
+        "linkHref": "/orientation-form",
+        "items": [
+          { "category": "Websites", "title": "A premium brand with a new website", "image": "/assets/images/t001-nova/4.jpg", "alt": "Laptop showing a website project" },
+          { "category": "Brand identity", "title": "A new identity for an ambitious brand", "image": "/assets/images/t001-nova/5.jpg", "alt": "Modern building used as a project example" }
+        ]
+      },
+      
+
+           "nova-services": {
+  "items": [
+    { "icon": "headset", "title": "BPO professionals", "description": "Your customer service, sales, and call-handling skills fit legal support roles well." },
+    { "icon": "globe", "title": "OFWs and overseas professionals", "description": "Build a remote career and bring your experience home." },
+    { "icon": "graduation-cap", "title": "Fresh graduates", "description": "Studied Criminology, Political Science, Nursing, or Psychology? Turn it into job-ready skills." },
+    { "icon": "briefcase", "title": "Corporate employees and career shifters", "description": "Take your admin, communication, and organizing skills into a growing industry." }
+  ]
+},
+
+
+
+
+           "nova-team": {
+  "eyebrow": "OUR STORY",
+  "title": "Five Friends. One Mission. A Bridge to the Legal Industry.",
+  "description": "CaseBridge started with five friends who all work with U.S. law firms. We saw how fast demand for Legal VAs was growing, and we saw many talented VAs stay away from the legal niche because the word \"legal\" sounds scary.\nSo we built CaseBridge: hands-on training, free HIPAA training and certification, CRM practice, and ongoing coaching. Through our agency partnerships, qualified graduates get priority consideration for endorsement when a relevant position opens.",
+  "closing": "We help you build the bridge. You bring the determination to cross it.",
+  "image": "/assets/videos/proj.mp4",
+  "imageAlt": "The CaseBridge founders sharing their story",
+  "videoCaption": "Watch our story"
+
+},
+
+
+           "faq3": {
+        "title": "Frequently asked questions",
+        "description": "Everything you need to know about getting started, training options, and building your career as a legal virtual assistant.",
+        "tagline": "FAQ",
+        "items": [
+          { "q": "Do I need a legal background?", "a": "No. We welcome people from all kinds of education and work backgrounds." },
+          { "q": "Can BPO professionals move into legal?", "a": "Yes. Communication, customer service, sales, and call-handling skills are valuable in legal support roles." },
+          { "q": "What if I have no VA experience?", "a": "Start with our free orientation. You'll understand the industry and see your training options." },
+          { "q": "What's the difference between self-paced and live training?", "a": "Self-paced training uses modules and recorded lessons. Live training adds interactive coaching and hands-on practice." },
+          { "q": "Will Casebridge help me find a job?", "a": "We help you prepare for your career and work with partner agencies that need legal VA talent. Qualified graduates may get priority consideration for endorsement when suitable openings come up. Employment is not guaranteed." },
+          { "q": "Is HIPAA training included?", "a": "Yes. FREE HIPAA training and certification are part of our training offer." },
+          { "q": "Is the orientation free?", "a": "Yes, it's completely free." }
+        ]
+      },
+    
+     "testimonial-v2": {
+  "title": "Reviews that say more",
+  "description": "See how working with us translated into a stronger image and better results for our clients.",
+  "tagline": "Client reviews",
+  "avatarAltPrefix": "Photo of",
+  "seeMoreLabel": "See more",
+  "seeLessLabel": "See less",
+  "items": [
+    { "quote": "If there's one thing I would tell someone who is thinking about becoming a Legal VA, it's that everybody starts at zero. You just have to have the courage to believe that you can do it. Believe in yourself, be proactive, and never be afraid to ask questions. Most importantly, don't let your lack of experience stop you from trying. You don't need to know everything when you start. You just need to be willing to learn and put in the work.", "author": "Angela R.", "initials": "AR", "role": "Intake Specialist & Legal Assistant", "avatar": "/assets/images/t001-nova/Angela.jpeg" },
+    { "quote": "The process was focused, efficient and very well guided. We received a website that genuinely fits our brand.", "author": "Michal Nowak", "initials": "MN", "role": "Operations director", "avatar": "https://i.pravatar.cc/150?u=michal-nowak" },
+    { "quote": "We can finally present our work in a way that reflects its quality. Clients noticed the difference straight away.", "author": "Karolina Wojcik", "initials": "KW", "role": "Studio owner", "avatar": "https://i.pravatar.cc/150?u=karolina-wojcik" },
+    { "quote": "I was worried a redesign would take months and disrupt the business. Instead, the team gave us a clear timeline, explained every decision in plain language and delivered exactly on schedule. The new site loads faster, looks far more professional and, most importantly, our customers now find what they need without calling us. Within two months our enquiry form had doubled its conversions, and the quality of leads is noticeably better. I would recommend them without hesitation to anyone who wants a website that actually works for the business.", "author": "Piotr Zielinski", "initials": "PZ", "role": "Managing director", "avatar": "https://i.pravatar.cc/150?u=piotr-zielinski" },
+    { "quote": "Great communication from start to finish. Every question got a quick, clear answer.", "author": "Marta Lewandowska", "initials": "ML", "role": "Marketing manager", "avatar": "https://i.pravatar.cc/150?u=marta-lewandowska" },
+    { "quote": "What stood out most was how well they listened. We came with a vague idea and a messy brief, and they turned it into a clean, confident website that explains our services better than we ever could. The structure, the copy suggestions and the small details all showed real care. Even after launch they stayed available to adjust things and train our team to update content on our own, which saved us a lot of time and money.", "author": "Tomasz Kaminski", "initials": "TK", "role": "Co-founder, consulting firm", "avatar": "https://i.pravatar.cc/150?u=tomasz-kaminski" },
+    { "quote": "Simple, elegant and fast. Exactly what our brand needed.", "author": "Ewa Mazur", "initials": "EM", "role": "Boutique owner", "avatar": "https://i.pravatar.cc/150?u=ewa-mazur" },
+    { "quote": "Our old website felt like a brochure nobody read. The new one feels like a conversation with our best customers. People mention it in meetings, partners compliment the design, and our sales team uses it as a tool rather than an afterthought. The whole project was professional, transparent about costs and genuinely enjoyable, which I did not expect from a website build.", "author": "Jakub Wrobel", "initials": "JW", "role": "Head of sales", "avatar": "https://i.pravatar.cc/150?u=jakub-wrobel" },
+    { "quote": "Professional team, beautiful result, and a launch with zero stress. We have already received messages from clients saying how easy the new site is to use.", "author": "Natalia Dabrowska", "initials": "ND", "role": "Clinic manager", "avatar": "https://i.pravatar.cc/150?u=natalia-dabrowska" },
+    { "quote": "They understood our industry quickly and translated it into a design that feels trustworthy and modern. The attention to mobile experience was especially valuable, because most of our visitors arrive from their phones. Pages are quick, the layout is clean, and the contact flow is so straightforward that we now get fewer back-and-forth emails before a first call. It has become one of the best investments we have made this year.", "author": "Lukasz Sikora", "initials": "LS", "role": "Owner, logistics company", "avatar": "https://i.pravatar.cc/150?u=lukasz-sikora" }
+  ]
+}
+    },
+
+
+   "footer": {
+  "eyebrow": "Your brand deserves more",
+  "heading": "Let's create together",
+  "description": "Tell us about your project and let's see how we can help your brand grow.",
+  "primaryLabel": "Get in touch",
+  "primaryHref": "#contact",
+  "secondaryLabel": "Explore services",
+  "secondaryHref": "#services",
+  "contact": {
+    "emailLabel": "get@casereadyva.com",
+    "emailHref": "get@casereadyva.com",
+    "phoneLabel": "PH: +639659583686",
+"phoneHref": "tel:+639659583686"
+  },
+  "socialLinks": [
+    {
+      "label": "WhatsApp",
+      "icon": "whatsapp",
+      "href": "https://wa.me/639000000000"
+    },
+    {
+      "label": "Facebook",
+      "icon": "facebook",
+      "href": "https://www.facebook.com/people/CaseReady-VAemplo/61597009244059/#"
+    },
+    {
+  "label": "Instagram",
+  "icon": "instagram",
+  "href": "https://www.instagram.com/casereadyva/"
+}
+  ],
+  "ariaSocial": "Social media links",
+  "legalLinks": [
+    { "label": "Privacy policy", "href": "" },
+    { "label": "Cookies", "href": "/cookies/" }
+  ],
+  "footerLinks": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about" },
+    { "label": "Success Stories", "href": "/success-stories" },
+    { "label": "Contact us", "href": "#contact" }
+  ],
+  "ariaLegal": "Legal documents",
+  "ariaNavigation": "Footer navigation",
+  "copyright": "All rights reserved.",
+  "attributionPrefix": "Design and development by",
+  "attributionLinkLabel": "",
+  "attributionLinkHref": ""
+}
+  }
+}

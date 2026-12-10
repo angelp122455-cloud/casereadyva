@@ -1,0 +1,20 @@
+
+{
+  "seo": {
+    "title": "CaseBridge",
+    "description": "We create modern websites that strengthen your image, attract clients and support business growth."
+  },
+  "heading": "Nowe możliwości dla ambitnych marek",
+  "sections": [
+  { "id": "navbar", "variant": "floating" },
+  { "id": "hero", "variant": "nova" },
+  { "id": "novaTeam", "variant": "default" },
+  { "id": "portfolio", "variant": "nova" },
+  { "id": "testimonials", "variant": "v2" },
+  { "id": "trainingPrograms", "variant": "default" },
+  { "id": "careerOpportunities", "variant": "default" },
+  { "id": "enrollmentBenefits", "variant": "default" },
+  { "id": "faq3", "variant": "default" },
+  { "id": "footer", "variant": "nova" }
+]
+}
