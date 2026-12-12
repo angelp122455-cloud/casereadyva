@@ -38,7 +38,7 @@
     "description": "Casebridge trains aspiring Virtual Assistants to work with law firms. You learn by doing, practice on real CRM software, and get guidance from coaches who work in the industry every day.",
     "primaryCTA": { "label": "Explore Training Programs", "href": "#programs" },
     "secondaryCTA": { "label": "Request a Legal VA Talent Pool", "href": "https://casebridge.mysoftr.app/lead-form" },
-    "image": "/assets/images/t001-nova/1.jpg",
+    "image": "/assets/images/t001-nova/hero.jpg",
     "imageAlt": "Strategist working at a laptop",
     "stats": [
       { "value": "Hands-on CRM", "label": "Practice on real platforms" },
