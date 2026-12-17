@@ -107,12 +107,16 @@ const posOf = (i: number) => {
                 aria-label={`${slideLabel}: ${coach.name}`}
               >
                 <img
-                  src={coach.image}
-                  alt={coach.name}
-                  class="h-full w-full object-cover"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  draggable="false"
-                />
+  src={coach.image}
+  alt={coach.name}
+  width="1000"
+  height="1500"
+  class="h-full w-full object-cover"
+  loading={index === 0 ? "eager" : "lazy"}
+  decoding="async"
+  fetchpriority={index === 0 ? "high" : "auto"}
+  draggable="false"
+/>
               </article>
             ))}
           </div>
@@ -407,7 +411,6 @@ const posOf = (i: number) => {
     position: relative;
     overflow: hidden;
     padding: 5rem 0;
-    background: #12213f;
     color: #fff;
   }
   @media (min-width: 768px) {
